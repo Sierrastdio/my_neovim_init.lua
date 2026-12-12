@@ -1,0 +1,49 @@
+앱 실행 및 닫기
+Win + Enter (52): kitty 터미널 실행
+
+Win + Shift + q (55): 현재 창 닫기(kill)
+
+Win + d (58): rofi 앱 런처(drun)
+
+Win + Shift + d (202): rofi 명령 실행(run)
+
+Win + Shift + b (197): google-chrome-stable 실행
+
+Win + Shift + f (198): dolphin 파일 관리자 실행
+
+포커스 및 창 이동
+Win + j / k / l / ; (69-72) 또는 Win + ← / ↓ / ↑ / → (75-78): 왼쪽/아래/위/오른쪽 창으로 포커스 이동
+
+Win + Shift + j / k / l / ; (81-84) 또는 Win + Shift + ← / ↓ / ↑ / → (87-90): 현재 창 위치 이동
+
+Win + a (113): 상위 컨테이너로 포커스 이동
+
+Win + space (110): 타일링 ↔ 플로팅 간 포커스 전환
+
+Win + Shift + space (107): 현재 창 플로팅 토글
+
+분할, 레이아웃, 크기 조절
+Win + h (93): 수평 분할(split h)
+
+Win + v (96): 수직 분할(split v)
+
+Win + f (99): 전체화면 토글
+
+Win + s (102): 스택(stacking) 레이아웃
+
+Win + w (103): 탭(tabbed) 레이아웃
+
+Win + e (104): 분할 방향 토글(split)
+
+Win + r (187): 리사이즈 모드 진입 (j 가로 축소, k 세로 확장, l 세로 축소, ; 가로 확장 또는 방향키, Enter / Esc / Win + r로 종료)
+
+워크스페이스 및 i3 세션 제어
+Win + 1 ~ 0 (132-141): 1~10번 워크스페이스로 이동
+
+Win + Shift + 1 ~ 0 (144-153): 현재 창을 1~10번 워크스페이스로 이동
+
+Win + Shift + c (156): i3 설정 파일 다시 읽기(reload)
+
+Win + Shift + r (158): i3 재시작(restart)
+
+Win + Shift + e (160): i3 종료 확인 창(i3-nagbar) 띄우기
