@@ -330,3 +330,52 @@ if vim.fn.executable("xclip") == 1 then
 end
 
 vim.opt.clipboard = "unnamedplus"
+
+-- ==========================================================================
+-- 7. Kitty 전용 LM Mono 폰트 자동 전환 (nvim 진입/종료 및 포커스 기준)
+-- ==========================================================================
+if vim.env.KITTY_WINDOW_ID and vim.fn.executable("kitty") == 1 then
+    local lm_mono_font = "Latin Modern Mono" -- `kitty +list-fonts` 출력 폰트명으로 조정
+    local kitty_font_group = vim.api.nvim_create_augroup("KittyNvimFont", { clear = true })
+    local font_applied = false
+
+    local function apply_lm_mono()
+        if font_applied then
+            return
+        end
+        font_applied = true
+        vim.fn.jobstart({
+            "kitty",
+            "@",
+            "--to",
+            vim.env.KITTY_LISTEN_ON or "",
+            "load-config",
+            "-o",
+            "font_family=" .. lm_mono_font,
+        }, { detach = true })
+    end
+
+    local function restore_kitty_font()
+        if not font_applied then
+            return
+        end
+        font_applied = false
+        vim.fn.jobstart({
+            "kitty",
+            "@",
+            "--to",
+            vim.env.KITTY_LISTEN_ON or "",
+            "load-config",
+        }, { detach = true })
+    end
+
+    vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained" }, {
+        group = kitty_font_group,
+        callback = apply_lm_mono,
+    })
+
+    vim.api.nvim_create_autocmd({ "VimLeavePre", "FocusLost" }, {
+        group = kitty_font_group,
+        callback = restore_kitty_font,
+    })
+end
